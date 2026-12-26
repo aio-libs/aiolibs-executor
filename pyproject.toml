@@ -19,30 +19,13 @@ build-backend = "poetry_dynamic_versioning.backend"
 enable = true
 
 [tool.poetry]
+include = [
+    { path = ".ruff.toml", format = "sdist" },
+]
 version = "0.0.0"
 [tool.poetry.group.dev.dependencies]
 mypy = "^1.15.0"
 coverage = "^7.6.11"
-
-[tool.ruff]
-target-version = "py313"
-line-length = 79
-
-[tool.ruff.lint]
-select = [
-    "E", "F", "I", "C90", "UP", "B", "ASYNC", "N", "A", "C4", "EM", "FA", "ICN",
-    "G", "PIE", "T20", "PYI", "RET", "PTH", "T10"
-]
-ignore = [
-  "A003",  # Class attribute "..." is shadowing a Python builtin
-  "EM101", # Exception must not use a string literal, assign to variable first
-  "EM102", # Exception must not use an f-string literal, assign to variable first
-  "N818"
-]
-
-[tool.ruff.lint.isort]
-combine-as-imports = true
-lines-after-imports = 2
 
 [tool.pytest.ini_options]
 testpaths = "tests"

@@ -1,0 +1,36 @@
+line-length = 79
+target-version = "py313"
+
+[lint]
+ignore = [
+  "A003",  # Class attribute "..." is shadowing a Python builtin
+  "EM101",  # Exception must not use a string literal, assign to variable first
+  "EM102",  # Exception must not use an f-string literal, assign to variable first
+  "N818",
+]
+select = [
+  "A",
+  "ASYNC",
+  "B",
+  "C4",
+  "C90",
+  "E",
+  "EM",
+  "F",
+  "FA",
+  "G",
+  "I",
+  "ICN",
+  "N",
+  "PIE",
+  "PTH",
+  "PYI",
+  "RET",
+  "T10",
+  "T20",
+  "UP",
+]
+
+[lint.isort]
+combine-as-imports = true
+lines-after-imports = 2
